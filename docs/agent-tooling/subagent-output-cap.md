@@ -97,13 +97,12 @@ all. That is the mechanism behind both escape shapes the rule lists:
 ## Why the agents duplicate the budget
 
 `code-reviewer.md` restates this rule's line/file numbers and bails with `SCOPE_TOO_LARGE` after its
-one mandatory `git diff --stat` call and before any other `tool_use`. `claude-kit:critic` does
-something different: an axis-only budget (≤5 axes, triage above 7) that it applies *during* the run,
-plus a stop-and-report at ~15 `tool_use` calls. Restating a budget inside the agents looks redundant
+one mandatory `git diff --stat` call and before any other `tool_use`. The `/orchestrate` Step 1b
+critic prompt does something different: an axis-only budget (≤5 axes, triage above 7) applied
+*during* the run, plus a stop-and-report at ~15 `tool_use` calls. Restating a budget inside the agents looks redundant
 and is not: a cap hit usually shows up as nothing louder than a seam mid-report, so a second line of
 defense inside the agent — pre-work for `code-reviewer`, mid-run for critic — is worth its
-duplication. Only `code-reviewer.md`'s copy is ours to keep in sync; critic's definition ships with
-the plugin and reconciles one-way.
+duplication. Both copies are ours: change them together with this rule's numbers.
 
 ## Why `/code-review` cannot substitute
 

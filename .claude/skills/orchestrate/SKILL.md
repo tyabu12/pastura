@@ -5,17 +5,12 @@ allowed-tools: Read, Grep, Glob, Bash, Agent, Write, Edit, EnterWorktree, ExitWo
 argument-hint: "[description | issue-number | phase N]"
 ---
 
-<!-- generated-from: claude-kit skills/orchestrate-creator/orchestrate-template.md sha256:1fbc1aadc87e reconciled:2026-08-21 -->
-
 # /orchestrate
 
 Orchestrate the full development workflow for Pastura: plan → issue → worktree → TDD implementation
 → review → PR.
 
-> **Project-owned file, hand-reconciled against the claude-kit template.** Edit it freely; kit updates
-> never touch it. Before accepting a back-port from `/claude-kit:orchestrate-creator`, read
-> [`docs/agent-tooling/orchestrate-kit-reconciliation.md`](../../../docs/agent-tooling/orchestrate-kit-reconciliation.md)
-> — the divergences an upgrade would silently undo. The traps behind the shorter wording here live in
+> The traps behind the shorter wording here live in
 > [`docs/agent-tooling/orchestrate-traps.md`](../../../docs/agent-tooling/orchestrate-traps.md).
 
 ## Constants
@@ -33,7 +28,7 @@ Orchestrate the full development workflow for Pastura: plan → issue → worktr
 | Lint command | `swiftlint lint --quiet --strict` |
 | Commit-time gate | pre-commit hook (`scripts/*-gate.sh`, SwiftLint, build when the changeset needs it) |
 | TDD | required — Engine / LLM test-first; Data / UI implement-then-test (CLAUDE.md § Testing Strategy) |
-| Plan-critique agent | `claude-kit:critic`, passed `model: opus` (it carries no pin) |
+| Plan-critique agent | `general-purpose`, passed `model: opus`; the critic contract is in the Step 1b prompt |
 | Review agent | `code-reviewer` (`.claude/agents/code-reviewer.md`) |
 
 **Commit-gate note:** the pre-commit hook enforces quality at commit time — after a subagent's
@@ -154,11 +149,18 @@ sanitize or ask if it doesn't match).
 
 ## Step 1b: Plan Critique (REQUIRED unless `RESUMING`)
 
-Launch `Agent(subagent_type: "claude-kit:critic", model: "opus", …)` to review the plan for blind
-spots. If the agent type does not resolve (plugin not installed or trusted), stop and surface that
-rather than skipping silently.
+Launch `Agent(subagent_type: "general-purpose", model: "opus", …)` to review the plan for blind
+spots. `general-purpose` carries no critic behaviour of its own, so the prompt's first paragraph is
+the whole contract — keep it intact when editing.
 
-> **Prompt:** "Review this implementation plan for the Pastura project. Focus on: scope creep beyond
+> **Prompt:** "You are a read-only, bias-resistant critic. Never edit, write, commit, or run a
+> command that changes state; read-only `git` / `gh` / `grep` / file reads only. Work in two stages:
+> first name **at most 5** pre-mortem risk axes (triage down if you see more than 7), then evaluate
+> each with **Verdict** (OK / Warning / Critical), **Evidence** (file:line), **Mitigation checked**
+> (what you looked for that would defuse it), and **Recommendation**. Stop and report after about
+> 15 tool calls. Put the summary table and top actions **first**, so a truncated report still
+> carries the verdicts.
+> Review this implementation plan for the Pastura project. Focus on: scope creep beyond
 > the current phase, dependency-rule violations in the planned file locations, missing edge cases,
 > integration risks with existing modules, and assumptions not validated against the codebase. If the
 > plan declares a reviewer-model choice, add an axis evaluating whether it matches the sensitivity of
@@ -166,7 +168,7 @@ rather than skipping silently.
 > Read the repo's `CLAUDE.md` and `docs/ROADMAP.md` for context.
 > Task: {TASK_DESCRIPTION}
 > Plan: {PLAN_BODY}
-> Output your full two-stage evaluation (axes, evaluation, summary table, top actions)."
+> Output the summary table and top actions, then the per-axis evaluation."
 
 - **Any Critical verdict:** present the report, **ask "revise or proceed?"**. Revise → back to
   Step 1, regenerate, re-run 1b.
@@ -236,7 +238,7 @@ the label:
 | Label | Branch |
 |---|---|
 | `🧠` | in-session — the orchestrator implements it |
-| `🎭` | `Agent(subagent_type: "claude-kit:implementer", model: "opus")` |
+| `🎭` | `Agent(subagent_type: "general-purpose", model: "opus")` |
 | `🎵` / `🎵 (tb)` | `Agent(model: "sonnet")` |
 | `🎵 (main)` | the in-session branch, at the session model |
 
@@ -259,9 +261,8 @@ the label:
 
 Launch **without `isolation`** (shares the worktree). Subagents run **sequentially**, never in
 parallel. Give a `🎵` subagent `Read, Grep, Glob, Bash, Write, Edit` — NOT `EnterWorktree` /
-`ExitWorktree`. `claude-kit:implementer` declares no `tools:` key and pins `effort: medium`, so the
-`🎭` prompt adds the two lines marked below. If the agent type does not resolve, stop and surface
-that — never quietly implement the item in-session instead. Bound the delegated scope so the item
+`ExitWorktree`. The `🎭` `general-purpose` subagent inherits every tool, so its prompt adds the two
+lines marked below; it runs at the session effort. Bound the delegated scope so the item
 stays reviewable in one pass (split budget: `.claude/agents/code-reviewer.md`).
 
 > **Prompt template:** "You are implementing item {K} of a plan for the Pastura iOS project.
@@ -297,7 +298,7 @@ item and dispatch the pieces. `failed` — the fallback below.
 **Fallback (subagent could not make tests pass):** take over immediately — do not retry the same
 tier. `git stash -u` to save partial work, then escalate **by session model**: `SESSION_MODEL=opus`
 → orchestrator finishes it in-session; `SESSION_MODEL=sonnet` → delegate to
-`Agent(subagent_type: "claude-kit:implementer", model: "opus")` (no `isolation`) with the item spec +
+`Agent(subagent_type: "general-purpose", model: "opus")` (no `isolation`) with the item spec +
 the error output; on return, review the diff and commit. If Opus also fails, report and offer
 `/model opus` + retry directly.
 

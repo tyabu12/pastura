@@ -31,13 +31,13 @@ removable. Nothing here is loaded per invocation.
 ## Delegation
 
 - **Why the `🎭` prompt restates tool exclusions and asks for an `OUTCOME` line:**
-  `claude-kit:implementer` declares no `tools:` key (so it inherits `EnterWorktree` / `ExitWorktree`)
-  and pins `effort: medium` (`Agent` has no `effort` parameter). The four outcomes carry opposite
+  the `general-purpose` subagent inherits every tool, `EnterWorktree` / `ExitWorktree` / `Agent`
+  included, so the exclusion lives in the prompt. The four outcomes carry opposite
   stash instructions — `design-decision` keeps the partial work, `failed` stashes it,
   `scope-refusal` has none — so the outcome must be a literal line, not inferred from prose.
-- **Why a missing plugin agent stops the run instead of falling back in-session:** a silent
-  fallback degrades every `🎭` item to pre-split behaviour with no signal that routing stopped
-  working.
+- **Why the critic contract is inlined in the Step 1b prompt:** `general-purpose` has write tools,
+  no output format, and no budget of its own; the read-only rule, the two-stage format, and the
+  axis / tool-call budget hold only because the prompt states them.
 
 ## Review and verification
 
@@ -57,5 +57,5 @@ removable. Nothing here is loaded per invocation.
   verdict.
 - **Why the `DEFAULT_BRANCH` fallback is `--short … | sed 's|^origin/||'`:** `git symbolic-ref
   refs/remotes/origin/HEAD` returns `refs/remotes/origin/main` and `--short` alone returns
-  `origin/main`; both break the `git fetch` / `rev-list` / `pull` / `switch` consumers (upstream:
-  claude-kit#34).
+  `origin/main`; both break the `git fetch` / `rev-list` / `pull` / `switch` consumers (found in
+  the archived claude-kit#34).
