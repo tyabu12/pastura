@@ -126,4 +126,4 @@ Always-loaded: `swift-isolation.md` (isolation traps with no diagnostic) and `xc
 
 ## Agent Tooling
 
-The repo pins no Claude Code plugin: every skill and agent a workflow here dispatches lives in `.claude/` or is built into Claude Code (`general-purpose`, `Explore`, `Plan`). Personal plugins are per-user installs — never declare one in `.claude/settings.json` or make a project skill depend on one. Contributor notes: CONTRIBUTING.md § "If you use Claude Code".
+No plugin is pinned: workflows dispatch only `.claude/` definitions or built-in agents. Personal plugins stay per-user — never in `.claude/settings.json`, never a skill dependency. See CONTRIBUTING.md § "If you use Claude Code".
