@@ -5,10 +5,6 @@ paths:
 
 # Output Contract for unattended generators
 
-> Derived from [claude-kit](https://github.com/tyabu12/claude-kit) `docs/automation-output-contract.md` —
-> the generic core is canonical there; reconcile one-way (kit → Pastura). A consumer copy must never
-> become the source.
-
 A **generator** is any skill that runs unattended and produces artifacts a human must review — a docs-fix PR, an issue, a digest. The scarce resource it spends is the reviewer's attention. A generator joins the family by carrying the imperative "read this file before Step 0" pointer in its own body (`paths:` fires on a read, and a generator run never reads its own skill file), not by being listed here; a skill whose only output is a gitignored local digest is not bound.
 
 ## The contract

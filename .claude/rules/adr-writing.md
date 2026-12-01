@@ -5,9 +5,9 @@ paths:
 
 # ADR Writing Concepts
 
-ADRs are dense with fact-claims that downstream PRs and future ADRs inherit. For new ADRs prefer the `/claude-kit:write-adr` skill (`claude-kit@claude-kit`); the concepts below apply inside it and when amending an ADR, which is outside its scope.
+ADRs are dense with fact-claims that downstream PRs and future ADRs inherit. The concepts below apply to new ADRs and amendments alike.
 
-This file is that skill's `ADR_RULES_PATH`: it reaches both reviewer prompts, and takes precedence over anything the skill infers from a template ADR. §1 and §2 are cited by section number from multiple ADRs and are the payload those reviewers receive — do not renumber them, and do not move either behind a pointer.
+**Writing a new ADR.** Take the next free number (`git ls-files docs/decisions/`, §4) and mirror the section shape of the most recent Accepted ADR in `docs/decisions/INDEX.md`. Before committing, run one critique pass: an `Agent(subagent_type: "general-purpose", model: "opus")` with the `/orchestrate` Step 1b critic contract, the draft's path, and this file as the rules it must check against. This file takes precedence over anything inferred from the template ADR. §1 and §2 are cited by section number from multiple ADRs and are what that critique checks — do not renumber them, and do not move either behind a pointer.
 
 ## 1. Verify fact-claims at write time, not at review time
 
@@ -28,9 +28,9 @@ Pastura's roadmap includes multi-model and LiteRT-LM migration, so default towar
 
 ## 4. Index and numbering facts this repo carries
 
-Only what `/claude-kit:write-adr` cannot derive belongs here.
+Only facts a template ADR cannot show belong here.
 
-- **A new ADR must be hand-appended to two indexes** the skill does not write: `docs/decisions/INDEX.md` and the `CLAUDE.md` ADR roster (title only, **byte-identical** to the INDEX `## ADR-NNN — <title>` heading). Nothing at commit or merge time catches a skip.
+- **A new ADR must be hand-appended to two indexes**: `docs/decisions/INDEX.md` and the `CLAUDE.md` ADR roster (title only, **byte-identical** to the INDEX `## ADR-NNN — <title>` heading). Nothing at commit or merge time catches a skip.
 - **Do not mirror a mutable inventory count into an INDEX entry** — tokens paired, sites swept. A count-keyed sweep cannot find such a mirror: grepping the current number matches every *up-to-date* copy and misses exactly the stale ones. **The test: can the number change without the decision changing?** If yes it is an inventory; a cardinality *of the design* ("two Models enums") is not. A *relative* claim ("the quietest of the five") goes stale the same way.
 - **A reserved-but-unwritten ADR** (ADR-006 was one until 2026-09-08) must sit in `CLAUDE.md` as a **table row with the path in cell 1** carrying "reserved" / "not yet written": `consistency-audit`'s `load_reserved_adrs` parses that shape to suppress `dangling_adr` false positives and fails open if it changes. No ADR is reserved today; the row shape is what to reproduce for the next one.
 - **Amending a large ADR: read its own placement rule first.** ADR-028 § "Where new amendment content goes" is the house pattern: values and standing invariants in the **body** where the next reader looks, derivation and retracted drafts in the amendment — which is why amendments are not trimmed away later; superseding an earlier amendment marks it in place (block quote + `†` in the index row). Nothing enforces it.

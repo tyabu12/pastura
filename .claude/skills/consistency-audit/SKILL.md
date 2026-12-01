@@ -107,12 +107,10 @@ Rules 1–3 restate Output Contract **rule 0** (never actuate) and rule 4 restat
 duplicated here as the operational form: these are the hard-stop invariants an
 unattended run must not have to follow a pointer to find.
 
-Canonicality is a three-hop chain, and edits flow down it in order: claude-kit's
-`docs/automation-output-contract.md` owns the generic core → this repo's
-`.claude/rules/automation-output-contract.md` mirrors it one-way → this
-restatement. So a change to the contract itself starts **upstream in the kit**,
-never in the mirror (its reconcile header forbids becoming a source). Only a
-Pastura-specific operational detail starts here.
+Canonicality flows one way: `.claude/rules/automation-output-contract.md`
+owns the contract → this restatement. So a change to the contract itself starts
+in the rule file, never here. Only a Pastura-specific operational detail starts
+here.
 
 1. **Never push to main. Never force push.** All pushes are
    `git push -u origin audit/...`. A PreToolUse guard hook also blocks
