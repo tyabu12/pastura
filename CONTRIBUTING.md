@@ -174,13 +174,6 @@ you have Claude Code installed.
   and the Xcode project file is concurrent-edit-hostile.
 - Other skills live in `.claude/skills/`.
 
-### No plugin required
-
-Everything the workflows above dispatch lives in `.claude/` or is built
-into Claude Code, so a plain install runs them. Personal plugins are
-fine to use, but keep them per-user: don't declare one in
-`.claude/settings.json` or make a project skill depend on one.
-
 If you don't use Claude Code, ignore this section. The fork, branch,
 PR flow above is the canonical contributor path.
 

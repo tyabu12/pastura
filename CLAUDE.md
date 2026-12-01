@@ -123,7 +123,3 @@ Other documents: README § Documentation, `docs/ROADMAP.md`, `docs/specs/`, `doc
 - `kmp-interop.md` — K/N ↔ Swift boundary (ADR-023); `lp-content.md` — public site copy; `automation-output-contract.md` — unattended generators
 
 Always-loaded: `swift-isolation.md` (isolation traps with no diagnostic) and `xcodebuild-cli.md` (wrapper invocation).
-
-## Agent Tooling
-
-No plugin is pinned: workflows dispatch only `.claude/` definitions or built-in agents. Personal plugins stay per-user — never in `.claude/settings.json`, never a skill dependency. See CONTRIBUTING.md § "If you use Claude Code".
