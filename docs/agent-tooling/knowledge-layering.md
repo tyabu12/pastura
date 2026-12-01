@@ -1,12 +1,7 @@
 # Knowledge Layering & Promotion
 
-> Derived from [claude-kit](https://github.com/tyabu12/claude-kit) `rules/knowledge-layering.md` —
-> the generic core is canonical there; reconcile one-way (kit → Pastura) **rule + doc as a pair**:
-> since kit#24 the kit's rules carry firing conditions only, so diffing one alone reads relocated
-> depth as deletions. Kit-side pair: `docs/claim-verification.md` (backs § "Verify before you lock
-> it"), plus `docs/code-review-path-scoped-rules.md` for the mid-session non-injection probes — that
-> one gets no Pastura counterpart on purpose, #1312 holds this repo's. Pastura-specific content
-> lives only in this copy.
+> Paired with [`claim-verification.md`](claim-verification.md), which backs § "Verify before you
+> lock it" — edit the two together.
 
 On-demand reference — moved out of the always-loaded rules (#1519). Pairs with `context-budget.md` (content discipline within always-loaded files); this rule covers location choice across all storage tiers.
 
@@ -39,7 +34,7 @@ Memory `feedback_*` / `project_*` / `reference_*` entries belong in a rules file
 
 Trigger a triage pass on memory **count** or **total content size** (`cat memory/*.md | wc -c`) — >80 files or >~250KB, or every several months. Never wait for the built-in MEMORY.md *index*-size warning: index lines are one-liners, so it badly understates true content and fires far too late. Two cheaper triggers ride along: during `/orchestrate`, if this session created feedback memories and the PR already touches `.claude/rules/`, bundle the rule addition in; and at memory-save time, apply the quick test above and prefer opening the rules PR alongside the entry.
 
-**Retire, don't only promote.** A pass *removes* memory as well. A `project_*` tracker whose work has fully SHIPPED — no open follow-ups, outcome derivable from code/git/docs — is **DELETED**; one with a shipped bulk plus a few live items is **TRIMMED** to its open-tracking stub. The two compose: run the quick test first to promote any durable lesson, then delete or trim the residue — the same memory can be promoted *and* retired in one round. **Prefer deletion.** A persistent `feedback_*>40` signals a *promotion* backlog specifically (retirement never deletes `feedback_*`). Dispositions and the approval flow: the `claude-kit:promote-memories` skill (plugin-provided; Pastura keeps no local copy).
+**Retire, don't only promote.** A pass *removes* memory as well. A `project_*` tracker whose work has fully SHIPPED — no open follow-ups, outcome derivable from code/git/docs — is **DELETED**; one with a shipped bulk plus a few live items is **TRIMMED** to its open-tracking stub. The two compose: run the quick test first to promote any durable lesson, then delete or trim the residue — the same memory can be promoted *and* retired in one round. **Prefer deletion.** A persistent `feedback_*>40` signals a *promotion* backlog specifically (retirement never deletes `feedback_*`). Promotion mechanics: `claim-verification.md` § "Promotion mechanics".
 
 ## Procedure
 

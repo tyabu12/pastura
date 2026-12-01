@@ -181,19 +181,6 @@ this claim is usually false.** Unproven ⇒ Keep.
 
 ### C. Mirrors and pairs
 
-- **claude-kit mirrors — their shared core is out of scope entirely.** Enumerate
-  them; do not work from a remembered list:
-
-  ```bash
-  git grep -l 'Derived from \[claude-kit\]'
-  ```
-
-  Reconciliation is one-way kit → Pastura, so compressing the shared core here
-  makes the next reconcile read relocated text as deletions. CONTRIBUTING.md
-  § "The claude-kit plugin" already states the norm: fix those upstream in
-  `claude-kit`, never in the mirror. Lines *this branch* added to such a file are
-  in scope only if the commit that added them is not itself a reconcile; resolve
-  that per commit, not per branch.
 - **Rule ↔ paired doc.** `subagent-usage.md` ↔
   `docs/agent-tooling/subagent-output-cap.md`, `knowledge-layering.md` ↔
   `docs/agent-tooling/claim-verification.md`. Each pair says to reconcile the
@@ -259,10 +246,9 @@ Round 1: `code-reviewer` on the branch diff.
 `.claude/skills/**`, or any file whose comments guard a test assertion or a gate
 (`scripts/**`), `code-reviewer` alone is not enough.** A conventions gate has no
 higher convention to judge against when the artifact under review *is* the
-conventions — a structural blind spot, not a quality one. Add
-`/claude-kit:risk-review` (preferred; confirm the namespaced name resolves), or
-fall back to `claude-kit:critic` — which CLAUDE.md § "Agent Tooling"
-already declares as a hard dependency — with these axes stated explicitly:
+conventions — a structural blind spot, not a quality one. Add a
+critique pass: an `Agent(subagent_type: "general-purpose", model: "opus")` with
+the `/orchestrate` Step 1b critic contract and these axes stated explicitly:
 
 1. Did a deletion remove the **only** statement of a norm, or its only worked
    example?

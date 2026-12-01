@@ -104,7 +104,7 @@ Ask before adding an SPM dependency, changing a public protocol signature, or ma
 
 ## Decision Records
 
-`docs/decisions/ADR-NNN.md`; read `docs/decisions/INDEX.md` before citing one. An Accepted ADR whose decisions have not shipped is edited in place; after shipping, add `§N. Amendment YYYY-MM-DD`. Factual corrections are edited in place at any age. New ADRs go through `/claude-kit:write-adr` and are added to the roster below by hand.
+`docs/decisions/ADR-NNN.md`; read `docs/decisions/INDEX.md` before citing one. An Accepted ADR whose decisions have not shipped is edited in place; after shipping, add `§N. Amendment YYYY-MM-DD`. Factual corrections are edited in place at any age. New ADRs follow `.claude/rules/adr-writing.md` (it loads on a read under `docs/decisions/`) and are added to the roster below by hand.
 
 ### ADR roster
 
@@ -123,7 +123,3 @@ Other documents: README § Documentation, `docs/ROADMAP.md`, `docs/specs/`, `doc
 - `kmp-interop.md` — K/N ↔ Swift boundary (ADR-023); `lp-content.md` — public site copy; `automation-output-contract.md` — unattended generators
 
 Always-loaded: `swift-isolation.md` (isolation traps with no diagnostic) and `xcodebuild-cli.md` (wrapper invocation).
-
-## Agent Tooling
-
-`.claude/settings.json` enables the `claude-kit@claude-kit` plugin, which supplies `claude-kit:critic`, `claude-kit:implementer`, and `/claude-kit:write-adr`. Confirm the namespaced name resolves before depending on one; update with `/plugin`. Install steps: CONTRIBUTING.md § "If you use Claude Code".

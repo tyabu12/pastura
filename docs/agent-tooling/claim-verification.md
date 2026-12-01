@@ -4,9 +4,8 @@ Paired with `docs/agent-tooling/knowledge-layering.md` § "Verify before you loc
 it", which carries the discipline and the three moments it fires at. This file carries the per-shape
 checks, the worked failures, and the promotion mechanics.
 
-**Reconcile as a pair.** The kit counterpart is [claude-kit](https://github.com/tyabu12/claude-kit)
-`docs/claim-verification.md`; its rule is `rules/knowledge-layering.md`. Diffing either half alone
-reads relocated depth as a deletion. Nothing here is version-dependent, so there is no
+**Edit as a pair** with `knowledge-layering.md`: diffing either half alone reads relocated depth
+as a deletion. Nothing here is version-dependent, so there is no
 re-measurement trigger — it accretes as new failure shapes appear.
 
 **Why this is a doc and not a `paths:`-scoped rule.** A path-scoped rule would also leave the
@@ -20,9 +19,9 @@ the always-loaded rule while one existed; since #1519 both halves are on-demand 
 **A claim is checked by whoever authors it, or by nobody.** A reviewer checks whether the code is
 correct and whether a rule's content is sensible — not whether the check a rule prescribes actually
 passes, and not whether the stated reason for a mechanism is true. A plan critique tests internal
-consistency, not external truth: `claude-kit:critic`'s axes are codebase-internal (dependency rules,
-phase scope, integration risk), so a claim that is externally false but internally plausible passes
-it and surfaces only at code-review or in production.
+consistency, not external truth: the `/orchestrate` Step 1b critic's axes are codebase-internal
+(dependency rules, phase scope, integration risk), so a claim that is externally false but
+internally plausible passes it and surfaces only at code-review or in production.
 
 A 30-second self-check prevents 1–2 extra critic / code-reviewer rounds.
 
@@ -138,8 +137,8 @@ concise cohort killed it. Per-commit on either threshold, catching 80–96% of t
 flagged 52–79% of the concise one; on both thresholds, false flags drop to 12–22% but detection
 collapses to 32–48%. Per *block* — the unit this rule's own trigger uses — the cohorts share a
 median of 3.0 lines, and a ≥12-line trigger fires on 7.8% of concise blocks against 11.4% of verbose
-ones. A gate at any of those rates teaches its reader to ignore it, so claude-kit's
-`comment-density.py` ships as cohort measurement only.
+ones. A gate at any of those rates teaches its reader to ignore it, so the
+`comment-density.py` detector (archived claude-kit) shipped as cohort measurement only.
 
 **A block count is only as good as its denominator, so lead with the measures that carry their own.**
 Over `1f8836ef..9a40565a`, comment share of added lines runs 43.0% → 55.0% and lines per block 4.31 →
@@ -148,12 +147,12 @@ each cohort was working on — the confound that refuted the C-class claim above
 range does not touch. The block *count* moves with whatever you divide it by:
 +31% per 100 added code lines, +10% per Swift file touched, +63% per commit. The per-file figure
 above lands flat instead (2.98 vs 3.03), and the cause is *not* isolated: that pass counted `//` and
-`///` separately over 23 vs 145 commits on a sliding range, where kit's tool merges them over a
+`///` separately over 23 vs 145 commits on a sliding range, where the archived claude-kit tool merged them over a
 pinned 26 vs 123 — counting rule and sample both differ. The same gap sits under lines per block,
 +21% there against +32% here. Both dimensions rise and neither dominates, so the rule watches both
 rather than ordering them.
 
-kit briefly read that +63% as "count, not length" before catching the same confound this section
+The claude-kit analysis briefly read that +63% as "count, not length" before catching the same confound this section
 already names above: the verbose cohort's commits add 108 → 179 code lines, so a per-commit count
 banks commit size as a comment habit. Fable 5 is the check — n=16, so read it as a direction rather
 than a magnitude, but most concise on every self-normalizing measure (32.1% share, 3.35 lines per
@@ -241,12 +240,11 @@ The rule carries the triggers and the two steps nothing else enforces. The full 
 5. After the PR merges, locally `command rm ~/.claude/projects/.../memory/<source>.md`. A repo PR
    cannot enforce a per-machine deletion, so it belongs on the rolling issue's checklist.
 
-Dispositions and the approval flow for the triage itself: the `claude-kit:promote-memories` skill,
-§ "Step 1: Triage".
+Dispositions for the triage itself: `knowledge-layering.md` § "Retire, don't only promote".
 
 ## Motivating incidents
 
 PR #420 (memory refs in repo-tracked files); PR #462 round-3 critic (rule self-check); PR #1152
 round-1 review; PR #1299 rounds 1–3; #1312 rounds 1–4; PR #1303 rounds 1–3; PR #1314; PR #1334;
-PR #1365 / #1370 (authored-claim shapes); tyabu12/claude-kit#30 / #32 / #33 (the detector's file
-set).
+PR #1365 / #1370 (authored-claim shapes); tyabu12/claude-kit#30 / #32 / #33 (archived; the
+detector's file set).
