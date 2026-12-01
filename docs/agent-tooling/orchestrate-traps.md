@@ -47,6 +47,11 @@ removable. Nothing here is loaded per invocation.
   paths — in the workflow, not the script.
 - **Why the Step 4 rebase check is mandatory for generated / data files:** a rebase or
   non-conflicting auto-merge has dropped upstream `Localizable.xcstrings` entries without a conflict.
+- **Why the Step 4 prompt omits the `.claude/rules/*.md` sweep:** `.claude/agents/code-reviewer.md`
+  Review Process step 3 owns it. If that step ever goes, the prompt must gain it, or path-scoped
+  review coverage disappears silently.
+- **The reviewer's rule sweep is cwd-relative:** only the diff is `-C`-rooted, so on a branch that
+  edits `.claude/rules/**` the reviewer can read the main checkout's pre-change rules.
 - **Why Step 4 is one round:** in #1516 every round-2 Critical and Warning attacked round-1's fix
   prose; each round mints new attackable claims at ~100k tokens (#1519). Residuals go to the PR
   body, not a loop.

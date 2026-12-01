@@ -6,8 +6,8 @@ The rule file keeps the three things that must be in context automatically or
 must reach a subagent: §1 (verify each fact-claim at write time), §2 (mechanism
 contract over pinned model thresholds), and §4 (numbering facts). Eleven
 citations across nine ADRs address §1/§2 by section number or heading; §4 is
-cited by none, but all three are what a new ADR's critique pass checks against
-(the rule file's "Writing a new ADR") — so they stay put.
+cited by none, but it ships in the same file the new-ADR critique pass reads
+(the rule file's "Writing a new ADR") — so all three stay put.
 
 This checklist is the part nothing cites and nothing routes: a mechanical pass
 you run **once, after drafting**, so it costs nothing to keep out of every

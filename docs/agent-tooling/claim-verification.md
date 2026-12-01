@@ -19,9 +19,9 @@ the always-loaded rule while one existed; since #1519 both halves are on-demand 
 **A claim is checked by whoever authors it, or by nobody.** A reviewer checks whether the code is
 correct and whether a rule's content is sensible — not whether the check a rule prescribes actually
 passes, and not whether the stated reason for a mechanism is true. A plan critique tests internal
-consistency, not external truth: the `/orchestrate` Step 1b critic's axes are codebase-internal (dependency rules,
-phase scope, integration risk), so a claim that is externally false but internally plausible passes
-it and surfaces only at code-review or in production.
+consistency, not external truth: the `/orchestrate` Step 1b critic's axes are codebase-internal
+(dependency rules, phase scope, integration risk), so a claim that is externally false but
+internally plausible passes it and surfaces only at code-review or in production.
 
 A 30-second self-check prevents 1–2 extra critic / code-reviewer rounds.
 
@@ -147,12 +147,12 @@ each cohort was working on — the confound that refuted the C-class claim above
 range does not touch. The block *count* moves with whatever you divide it by:
 +31% per 100 added code lines, +10% per Swift file touched, +63% per commit. The per-file figure
 above lands flat instead (2.98 vs 3.03), and the cause is *not* isolated: that pass counted `//` and
-`///` separately over 23 vs 145 commits on a sliding range, where kit's tool merges them over a
+`///` separately over 23 vs 145 commits on a sliding range, where the archived claude-kit tool merged them over a
 pinned 26 vs 123 — counting rule and sample both differ. The same gap sits under lines per block,
 +21% there against +32% here. Both dimensions rise and neither dominates, so the rule watches both
 rather than ordering them.
 
-kit briefly read that +63% as "count, not length" before catching the same confound this section
+The claude-kit analysis briefly read that +63% as "count, not length" before catching the same confound this section
 already names above: the verbose cohort's commits add 108 → 179 code lines, so a per-commit count
 banks commit size as a comment habit. Fable 5 is the check — n=16, so read it as a direction rather
 than a magnitude, but most concise on every self-normalizing measure (32.1% share, 3.35 lines per

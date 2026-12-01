@@ -150,8 +150,9 @@ sanitize or ask if it doesn't match).
 ## Step 1b: Plan Critique (REQUIRED unless `RESUMING`)
 
 Launch `Agent(subagent_type: "general-purpose", model: "opus", …)` to review the plan for blind
-spots. `general-purpose` carries no critic behaviour of its own, so the prompt's first paragraph is
-the whole contract — keep it intact when editing.
+spots. `general-purpose` carries no critic behaviour of its own, so the prompt's first paragraph
+(through "…still carries the verdicts.") is the whole contract — keep it intact when editing; other
+skills reuse that paragraph alone.
 
 > **Prompt:** "You are a read-only, bias-resistant critic. Never edit, write, commit, or run a
 > command that changes state; read-only `git` / `gh` / `grep` / file reads only. Work in two stages:
@@ -160,6 +161,7 @@ the whole contract — keep it intact when editing.
 > (what you looked for that would defuse it), and **Recommendation**. Stop and report after about
 > 15 tool calls. Put the summary table and top actions **first**, so a truncated report still
 > carries the verdicts.
+>
 > Review this implementation plan for the Pastura project. Focus on: scope creep beyond
 > the current phase, dependency-rule violations in the planned file locations, missing edge cases,
 > integration risks with existing modules, and assumptions not validated against the codebase. If the
@@ -280,7 +282,9 @@ stays reviewable in one pass (split budget: `.claude/agents/code-reviewer.md`).
 > your best effort, return a summary of what you tried and the error output.
 > *(🎭 only)* Do not call `EnterWorktree`, `ExitWorktree`, or `Agent`. End your report with one line:
 > `OUTCOME: done | design-decision | scope-refusal | failed`, and state whether you left modified or
-> new files in the worktree."
+> new files in the worktree. `scope-refusal` = the item is too large to review in one pass — decide
+> it before any edit and leave the tree untouched; `design-decision` = you stopped at a choice the
+> spec does not settle — keep the partial work; `failed` = tests still fail after your best effort."
 
 **After the subagent returns:**
 1. `git status` — verify expected changes only.
