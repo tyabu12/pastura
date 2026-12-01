@@ -104,7 +104,7 @@ Ask before adding an SPM dependency, changing a public protocol signature, or ma
 
 ## Decision Records
 
-`docs/decisions/ADR-NNN.md`; read `docs/decisions/INDEX.md` before citing one. An Accepted ADR whose decisions have not shipped is edited in place; after shipping, add `§N. Amendment YYYY-MM-DD`. Factual corrections are edited in place at any age. New ADRs go through `/claude-kit:write-adr` and are added to the roster below by hand.
+`docs/decisions/ADR-NNN.md`; read `docs/decisions/INDEX.md` before citing one. An Accepted ADR whose decisions have not shipped is edited in place; after shipping, add `§N. Amendment YYYY-MM-DD`. Factual corrections are edited in place at any age. New ADRs follow `.claude/rules/adr-writing.md` (it loads on a read under `docs/decisions/`) and are added to the roster below by hand.
 
 ### ADR roster
 
@@ -126,4 +126,4 @@ Always-loaded: `swift-isolation.md` (isolation traps with no diagnostic) and `xc
 
 ## Agent Tooling
 
-`.claude/settings.json` enables the `claude-kit@claude-kit` plugin, which supplies `claude-kit:critic`, `claude-kit:implementer`, and `/claude-kit:write-adr`. Confirm the namespaced name resolves before depending on one; update with `/plugin`. Install steps: CONTRIBUTING.md § "If you use Claude Code".
+The repo pins no Claude Code plugin: every skill and agent a workflow here dispatches lives in `.claude/` or is built into Claude Code (`general-purpose`, `Explore`, `Plan`). Personal plugins are per-user installs — never declare one in `.claude/settings.json` or make a project skill depend on one. Contributor notes: CONTRIBUTING.md § "If you use Claude Code".
