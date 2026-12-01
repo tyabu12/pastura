@@ -1,13 +1,7 @@
 # Subagent Usage Rules
 
-> Derived from [claude-kit](https://github.com/tyabu12/claude-kit) `rules/subagent-usage.md` —
-> the generic core is canonical there; reconcile one-way (kit → Pastura) **rule + doc as a pair**:
-> since kit#24 depth lives in a paired doc, so diffing rules alone reads it as deletions.
-> Pastura's doc is
-> [`docs/agent-tooling/subagent-output-cap.md`](../../docs/agent-tooling/subagent-output-cap.md);
-> the kit's are `docs/subagent-output-cap.md` (§1–§2) and `docs/code-review-path-scoped-rules.md`
-> (§5) — the latter gets no Pastura counterpart on purpose, #1312 holds this repo's probes.
-> Pastura-specific content lives only in this copy.
+> Paired with [`subagent-output-cap.md`](subagent-output-cap.md), which carries the evidence —
+> edit the two together.
 
 On-demand reference — moved out of the always-loaded rules (#1519).
 Subagent calls can originate from any layer
@@ -17,7 +11,7 @@ is why callers cite this file by path rather than relying on injection.
 ## 1. Background
 
 Every subagent (anything launched via the `Agent` tool, including custom
-`code-reviewer` / `claude-kit:critic` / `Explore` / `Plan`) runs under an
+`code-reviewer` / `general-purpose` / `Explore` / `Plan`) runs under an
 **output-token cap per response** — the *model's* cap, with no subagent-specific
 variant. Neither frontmatter knob helps: `maxTurns` raises turns, not the
 per-response cap, and `maxOutputTokens` is not a frontmatter key at all.
@@ -44,8 +38,8 @@ reach subagents (evidence: doc § "The env-var lever reaches subagents").
 
 **Model pins in this repo**: `code-reviewer.md` keeps `model: opus`
 deliberately — for Opus-class review *judgement*, not for a token budget (§2's
-numbers are model-independent). The kit-provided `claude-kit:critic` carries no
-pin, so callers pass `model: opus` explicitly (as `/orchestrate` Step 1b does).
+numbers are model-independent). The built-in `general-purpose` agent carries no
+pin, so critic and implementer callers pass `model: opus` explicitly (as `/orchestrate` does).
 `fable` is a valid `Agent(model:)` / frontmatter value too — also a quality
 lever, never a budget one. Skills omit `model:` and inherit the session model (a
 pin would downgrade the main loop; re-pin only if the session model ever drops
@@ -124,8 +118,8 @@ A cost-driven downgrade is still bounded by the same sensitivity rules
 - **Not acceptable**: orchestrate Opus-required paths — project tooling
   (`.claude/{skills,agents,rules}/**`), AppRouter / navigation,
   dependency-rule boundaries, ADR/spec edits, etc.
-- **`critic` non-recommendation** (`critic` in prose = the
-  `claude-kit:critic` plugin agent — invoke it by that namespaced name):
+- **`critic` non-recommendation** (`critic` in prose = a
+  `general-purpose` subagent given the `/orchestrate` Step 1b critic contract):
   `critic` makes judgement calls (pre-mortem axis generation, bias rebuttal).
   For plan critique on architectural decisions, prefer **Opus + scope-split**
   over a cheaper model. Sonnet's reasoning depth is acceptable for routine
@@ -134,9 +128,9 @@ A cost-driven downgrade is still bounded by the same sensitivity rules
 ## 4. Agent self-defense
 
 The two defend asymmetrically: `code-reviewer.md` bails with `SCOPE_TOO_LARGE`
-right after its one mandatory `git diff --numstat`; `claude-kit:critic` triages
-axes *during* the run. **Keep `code-reviewer.md`'s copy of §2's numbers in
-sync** — critic's is kit-owned and one-way. Do not delete either as redundant:
+right after its one mandatory `git diff --numstat`; the critic prompt triages
+axes *during* the run. **Keep both copies of §2's numbers in sync** —
+`code-reviewer.md` and `/orchestrate` Step 1b. Do not delete either as redundant:
 the doc's § "Why the agents duplicate the budget" has the reason.
 
 ## 5. Official `/code-review` vs the custom agents
@@ -149,7 +143,7 @@ or `critic` — the three occupy non-overlapping slots (for the
 |------|---------|---------|-------------------|
 | `/code-review` (official) | working-tree diff: bugs + reuse/simplify cleanups | **foreground, manual** (effort dial up to `ultra` = cloud, billed; `--comment` / `--fix`) | `CLAUDE.md` only |
 | `code-reviewer` | feature-branch diff vs conventions | **subagent gate** — `/orchestrate` Step 4, `/queue-consumer` "No unreviewed PR" | `CLAUDE.md` **+** `.claude/rules/` traps |
-| `claude-kit:critic` (plugin) | plans / ADRs / design — **not a diff** | subagent — `/orchestrate` Step 1b | — |
+| critic (`general-purpose` + Step 1b contract) | plans / ADRs / design — **not a diff** | subagent — `/orchestrate` Step 1b | — |
 
 **Load-bearing: do NOT slim `code-reviewer`'s general-quality /
 Swift-6-concurrency / secrets sections to "defer to `/code-review`".**

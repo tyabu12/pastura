@@ -1,10 +1,5 @@
 # Context Budget — Always-Loaded Files
 
-> Derived from [claude-kit](https://github.com/tyabu12/claude-kit) `rules/context-budget.md` —
-> the generic core is canonical there; reconcile one-way (kit → Pastura) — rule-to-rule here, since
-> this one is concept level with no volatile facts and no paired kit `docs/` file. Pastura-specific
-> content lives only in this copy.
-
 On-demand reference — moved out of the always-loaded rules (#1519). This rule applies to itself.
 Pairs with `knowledge-layering.md` (location choice across memory / rules / `CLAUDE.md` / `docs/**`); this rule covers content discipline within always-loaded files.
 

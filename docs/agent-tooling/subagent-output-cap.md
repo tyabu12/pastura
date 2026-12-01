@@ -5,9 +5,8 @@ conditions — the numbers, the budgets, and the decision each one drives. This 
 *why* and the *evidence*: how the numbers were obtained, what they do and do not establish, and
 which of them move on what trigger.
 
-**Reconcile as a pair.** The kit counterpart is [claude-kit](https://github.com/tyabu12/claude-kit)
-`docs/subagent-output-cap.md`; its rule is `rules/subagent-usage.md`. Diffing either half alone
-reads relocated depth as a deletion.
+**Edit as a pair** with `subagent-usage.md`: diffing either half alone reads relocated depth as a
+deletion.
 
 **Why this is a doc and not a `paths:`-scoped rule.** Same reasoning as the identically-titled note
 in [`claim-verification.md`](claim-verification.md): the moment this content is needed — sizing a
@@ -92,7 +91,7 @@ all. That is the mechanism behind both escape shapes the rule lists:
   structural check against a pinned Output Format: the caller confirming every mandatory section is
   present, not just the Verdict line. Pastura closes it for the unattended path in
   `queue-consumer` hard rule 6; the remedy is bound to a project-owned output contract, which is
-  why the kit records it as an open gap instead of carrying one.
+  why it stays an open gap here instead of a generic check.
 
 ## Why the agents duplicate the budget
 
