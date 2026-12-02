@@ -39,7 +39,7 @@ updates:
       # anyway. Keep `semver-major` here even if a blocker disappears:
       # the reason is the pin policy, not any one blocker.
       #
-      # History: llama.swift tags were date-encoded (2.<llama.cpp-build>.0),
+      # History: llama.swift 2.x tags carried llama.cpp build numbers (2.<build>.0),
       # so minor + patch looked sufficient. 3.0.0 switched to following
       # llama.cpp version releases, the major moved, and #1742 (3.1.0)
       # slipped through — its XCFramework has no iOS Simulator slice (#1744).

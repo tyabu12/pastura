@@ -183,7 +183,7 @@ land. Three buckets:
   security update, read the advisory and the `ggml-org/llama.cpp` release
   notes, then take it through ADR-002's bar (which includes the end-to-end
   inference check) rather than merging it as routine. Its target may be a
-  3.x release with no iOS Simulator slice, which breaks `lint-and-test` /
+  3.x or late-2.x (≥ 2.10470.0) release with no iOS Simulator slice, which breaks `lint-and-test` /
   `ui-test` — see #1744 for the fallbacks. Even an apparent-patch bump can
   carry large upstream movement.
 * **GitHub Actions bumps**: verify the bumped action is still SHA-pinned
