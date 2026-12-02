@@ -176,13 +176,16 @@ land. Three buckets:
   pinned llama.cpp build, or a llama.swift-side build break) and must clear
   that section's verification bar, which no CI gate enforces. A *version*
   PR should not appear here at all: `.github/dependabot.yml` suppresses
-  `semver-minor` / `semver-patch` for this dependency and the date-encoded
-  `2.<llama.cpp-build>.0` tags never move the major component. So if one
-  does arrive, treat it as a **security** update — read the advisory and the
-  `ggml-org/llama.cpp` release notes, then take it through ADR-002's bar
-  (which includes the end-to-end inference check) rather than merging it as
-  routine. Date-encoded tags mean even an apparent-patch bump can carry
-  large upstream movement.
+  `semver-minor` / `semver-patch` / `semver-major` for this dependency. If
+  one does arrive, first check whether it is a **security** update or a
+  version PR that slipped past the ignore list (as #1742 did before
+  `semver-major` was added): close the latter and fix the config. For a
+  security update, read the advisory and the `ggml-org/llama.cpp` release
+  notes, then take it through ADR-002's bar (which includes the end-to-end
+  inference check) rather than merging it as routine. Its target may be a
+  3.x or late-2.x (≥ 2.10470.0) release with no iOS Simulator slice, which breaks `lint-and-test` /
+  `ui-test` — see #1744 for the fallbacks. Even an apparent-patch bump can
+  carry large upstream movement.
 * **GitHub Actions bumps**: verify the bumped action is still SHA-pinned
   by Dependabot's PR (Dependabot preserves the comment-style version
   marker); skim release notes for breaking changes. `codeql-action`
